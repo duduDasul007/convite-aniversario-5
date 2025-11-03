@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Aniversário</title>
+    <!-- Fonte festiva do Google Fonts pra combinar com o index -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Pacifico', cursive, Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #FFC0CB, #FFB6C1); /* Fundo rosa feminino */
+            padding: 10px; /* Reduzi padding geral */
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Confetes caindo (leve e festivo) */
+        .confetti {
+            position: absolute;
+            width: 6px; /* Menor pra caber melhor */
+            height: 6px;
+            background: #da70d6;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        /* Estrelinhas flutuando ao redor (menores e menos intrusivas) */
+        .estrela {
+            position: absolute;
+            font-size: 30px; /* Reduzi tamanho */
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-8px) rotate(-3deg); }
+        }
+        
+        .info {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px; /* Reduzi padding interno */
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 95%; /* Aumentei pra caber mais no celular */
+            animation: pulse 3s infinite;
+            z-index: 10;
+            position: relative;
+            margin: 10px; /* Margem extra pra respirar nas bordas */
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); } /* Pulse mais sutil */
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 32px; /* Reduzi título pra caber melhor */
+            color: purple;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            margin: 10px 0;
+            animation: glow 1.5s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 8px #fff, 0 0 15px #da70d6; }
+            to { text-shadow: 0 0 15px #fff, 0 0 25px purple; }
+        }
+        
+        p { 
+            font-size: 16px; /* Fontes menores pro celular */
+            color: #333; 
+            margin: 10px 0; 
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 15px 0; /* Espaçamento vertical menor */
+            font-size: 18px; /* Itens da lista menores */
+            background: rgba(218, 112, 214, 0.2);
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .mapa-btn {
+            background: purple;
+            color: white;
+            padding: 12px 25px; /* Botão menor */
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px; /* Texto menor */
+            display: inline-block;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(128,0,128,0.4);
+            transition: all 0.3s;
+        }
+        .mapa-btn:hover {
+            background: #9932cc;
+            transform: translateY(-3px);
+        }
+        
+        /* Estilo pro link do WhatsApp (novo!) */
+        .whatsapp-link {
+            background: #25D366; /* Verde oficial do WhatsApp */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            display: inline-block;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+        .whatsapp-link:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrelinhas flutuando (menos e menores) -->
+    <div class="estrela" style="left: 5%; top: 10%; animation-delay: 0s;">✨</div>
+    <div class="estrela" style="left: 85%; top: 15%; animation-delay: 1s;">⭐</div>
+    <div class="estrela" style="left: 50%; top: 5%; animation-delay: 2s;">🌟</div>
+    
+    <!-- Confetes caindo (apenas 20 pra mais leveza no celular) -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = ['#da70d6', '#ff69b4', '#ffd700', '#ff1493'][Math.floor(Math.random()*4)];
+            confetti.style.animationDuration = 5 + Math.random() * 3 + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(confetti);
+        }
+    </script>
+    
+    <div class="info">
+        <h1>✨ Detalhes da Festa! ✨</h1>
+        <p>Venha comemorar comigo! 🥳</p>
+        
+        <ul>
+            <li>📅 <strong>Data:</strong> 06 de Dezembro de 2025</li>
+            <li>🕕 <strong>Horário:</strong> 19:30h </li>
+            <li>📍 <strong>Localização:</strong> Setor de Chácara Chapadinha - Brazlândia</li>
+        </ul>
+        
+        <p>Clique no botão abaixo para abrir no Google Maps e traçar a rota:</p>
+        <a href="https://maps.app.goo.gl/tZbLFLAB9D1EmG5h6" target="_blank" class="mapa-btn">
+            🗺️ Abrir no Google Maps
+        </a>
+        
+        <br><br>
+        <p>Confirme sua presença clicando abaixo:</p>
+        <a href="https://wa.me/5561998128348?text=Oi%2C%20vou%20na%20festa%20da%20Ana%20Laura%21" target="_blank" class="whatsapp-link">
+            📱 (61) 99812-8348 - Falar no WhatsApp
+        </a>
+        <p>Te espero lá! 🌟🥳🌟</p>
+    </div>
+</body>
+</html>

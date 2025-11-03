@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Aniversário</title>
+    <!-- Fonte festiva do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Pacifico', cursive, Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #FFC0CB, #FFB6C1); /* Fundo rosa bem feminino */
+            padding: 50px;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Confetes caindo (menos quantidade pra leveza) */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ff69b4;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        /* Estrelinhas flutuando (substituindo balões) */
+        .estrela {
+            position: absolute;
+            font-size: 40px;
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+        }
+        
+        .convite {
+            background: rgba(255, 255, 255, 0.95);
+            color: #ff1493;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            animation: pulse 3s infinite;
+            z-index: 10;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 30px; /* Aumentei um pouco as letras */
+            color: purple; /* Roxo no título */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        p { font-size: 18px; color: #333; margin: 10px 0; }
+        
+        a {
+            background: purple; /* Roxo no botão "Clique aqui" */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(128,0,128,0.4);
+            transition: all 0.3s;
+        }
+        a:hover {
+            background: #9932cc;
+            transform: translateY(-3px);
+        }
+        
+        img {
+            width: 250px;
+            border-radius: 15px;
+            border: 4px solid #ff69b4;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        img:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <!-- Estrelinhas flutuando (substituindo balões e bolos) -->
+    <div class="estrela" style="left: 10%; top: 15%; animation-delay: 0s;">✨</div>
+    <div class="estrela" style="left: 80%; top: 20%; animation-delay: 1.5s;">⭐</div>
+    <div class="estrela" style="left: 50%; top: 10%; animation-delay: 3s;">🌟</div>
+    
+    <!-- Confetes (mantidos pra festividade, caindo levemente) -->
+    <script>
+        for (let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = ['#ff69b4', '#ffd700', '#da70d6', '#ff1493'][Math.floor(Math.random()*4)]; /* Adicionei tons roxos */
+            confetti.style.animationDuration = 4 + Math.random() * 4 + 's';
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(confetti);
+        }
+    </script>
+    
+    <div class="convite">
+        <h1>🎉 Aniversário da  Ana Laura 🎉</h1> <!-- Título em roxo, maior e maiúsculo -->
+        <p>Você está convidado(a) para minha festa! 🥳</p>
+        <img src="foto-aniversario.jpeg" alt="Foto da Ana Laura" style="max-width: 100%; height: auto;">
+        <br>
+        <a href="convite-detalhes.html">Clique aqui para os detalhes! 🚀</a> <!-- Botão em roxo -->
+    </div>
+</body>
+</html>
